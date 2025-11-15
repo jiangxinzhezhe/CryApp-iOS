@@ -2,16 +2,24 @@
 //  CryRecApp.swift
 //  CryRec
 //
-//  Created by Georgia on 10/22/25.
+//  Updated: wrap StartScreen in NavigationStack and inject LocationManager
 //
 
 import SwiftUI
 
 @main
 struct CryRecApp: App {
+    @StateObject private var loc = LocationManager()
+    @StateObject private var store = RecordStore()
+
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack {
+                StartScreen()
+            }
+            .environmentObject(loc)
+            .environmentObject(store)
         }
     }
 }
+
